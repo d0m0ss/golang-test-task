@@ -24,3 +24,43 @@
 Репозиторий склонить, меня добавить в ревьюера на мрку
 
 Стек: Go, PostgreSQL, Docker
+
+# Пример переменных
+```ini
+# MAIN SETTINGS
+SERVER_HOST=0.0.0.0
+SERVER_PORT=8093
+CORS_ORIGINS=http://localhost:8000
+APP_PORT=8093
+DEBUG=True
+
+# DB SETTINGS
+DB_USER=postgres
+DB_PASSWORD=postgres
+DB_NAME=qa
+POSTGRES_PORT=5432
+DB_HOST=localhost
+DB_SCHEMA=qa
+
+# LOGGING
+LOG_LEVEL=debug
+```
+
+# Быстрый старт (локально, Docker)
+
+1. Поднять только БД в фоне:
+```bash
+docker compose up -d db
+```
+2. Запустить миграции:
+```bash
+docker compose run --rm migrate
+```
+3. Запустить сервис
+```bash
+docker compose up -d --build app
+```
+4. Остановить и удалить контейнеры и тома:
+```bash
+docker compose down -v
+```
