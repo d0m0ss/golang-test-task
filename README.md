@@ -24,3 +24,23 @@
 Репозиторий склонить, меня добавить в ревьюера на мрку
 
 Стек: Go, PostgreSQL, Docker
+
+# Быстрый старт (локально, Docker)
+
+1. Поднять только БД в фоне:
+```bash
+docker compose up -d db
+```
+2. Запустить миграции:
+```bash
+docker compose run --rm migrate
+```
+3. Запустить сервис
+```bash
+docker compose up -d --build app
+```
+4. Остановить и удалить контейнеры и тома:
+```bash
+docker compose down -v
+```
+
